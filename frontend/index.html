@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Q&A</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>Course Q&amp;A</h1>
+        <p>Upload your course materials — students get answers strictly from that content.</p>
+      </div>
+      <div class="role-area">
+        <span class="role-badge" id="role-badge">Student</span>
+        <button class="role-btn" id="role-btn" onclick="toggleRole()">Teacher Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Teacher View ──────────────────────────────────────────── -->
+  <div id="teacher-view" style="display:none;">
+    <div class="tab-bar">
+      <button class="tab active" id="tab-upload" onclick="switchTab('upload')">Course Material</button>
+      <button class="tab" id="tab-questions" onclick="switchTab('questions')">
+        Student Questions
+        <span class="q-badge" id="questions-badge" style="display:none;"></span>
+      </button>
+    </div>
+
+    <!-- Upload panel -->
+    <div id="panel-upload" class="card">
+      <div class="card-header">
+        <div class="card-title">Upload course material</div>
+        <div class="status-pill" id="status-pill" style="display:none;"></div>
+      </div>
+      <div class="card-body">
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="file-input" accept=".pdf,.txt,.md,.docx" />
+          <div class="upload-icon">📄</div>
+          <div class="upload-title">Click or drag &amp; drop</div>
+          <div class="upload-sub">PDF, TXT, MD, or DOCX · Syllabus, rubrics, logistics</div>
+        </div>
+        <div class="file-status" id="file-status">
+          <span class="file-icon" id="file-icon">📄</span>
+          <div class="file-info">
+            <div class="file-name" id="file-name"></div>
+            <div class="file-size" id="file-size"></div>
+          </div>
+          <button class="remove-btn" onclick="removeFile()" title="Remove file">✕</button>
+        </div>
+        <div class="progress-bar" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="error-banner" id="upload-error"></div>
+        <button class="btn btn-primary" id="save-btn" onclick="uploadFile()" disabled>
+          Process &amp; save
+        </button>
+        <div class="success-banner" id="saved-banner">
+          <span>✓</span>
+          <span id="saved-text"></span>
+          <button class="clear-btn" onclick="clearContext()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student questions panel -->
+    <div id="panel-questions" class="card" style="display:none;">
+      <div class="card-header">
+        <div class="card-title">Student Questions</div>
+        <button class="btn-refresh" onclick="loadFlaggedQuestions()">↻ Refresh</button>
+      </div>
+      <div class="card-body">
+        <div id="flagged-list">
+          <div class="empty-msg">No unanswered questions yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Student View ──────────────────────────────────────────── -->
+  <div id="student-view">
+    <div class="tab-bar">
+      <button class="tab active" id="stab-chat" onclick="switchStudentTab('chat')">Ask a Question</button>
+      <button class="tab" id="stab-myquestions" onclick="switchStudentTab('myquestions')">My Questions</button>
+    </div>
+
+    <!-- Chat panel -->
+    <div id="spanel-chat" class="card">
+      <div class="card-header">
+        <div class="card-title">Ask a question</div>
+      </div>
+      <div class="card-body">
+        <div class="chat-messages" id="chat-messages">
+          <div class="locked-msg" id="locked-msg">Course materials are being loaded — check back shortly.</div>
+        </div>
+        <div id="input-section" style="display:none;">
+          <div class="divider"></div>
+          <div class="error-banner" id="chat-error"></div>
+          <div class="input-row">
+            <textarea
+              class="question-input"
+              id="question-input"
+              placeholder="Ask something about the course..."
+              onkeydown="handleKey(event)"
+              oninput="autoResize(this)"
+            ></textarea>
+            <button class="send-btn" id="ask-btn" onclick="ask()">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 7.5L2 2l2.5 5.5L2 13z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Questions panel -->
+    <div id="spanel-myquestions" class="card" style="display:none;">
+      <div class="card-header">
+        <div class="card-title">My Questions</div>
+        <button class="btn-refresh" onclick="loadMyQuestions()">↻ Refresh</button>
+      </div>
+      <div class="card-body">
+        <div id="my-questions-list">
+          <div class="empty-msg">You haven't sent any questions to your instructor yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>
