@@ -117,7 +117,7 @@ Then open **http://localhost:5500** in your browser.
 ### As a Teacher
 
 1. Click **Teacher Login** in the top-right corner
-2. Enter the teacher password (default: `teacher` — change it in `frontend/app.js`)
+2. Enter the teacher password — default is **`teacher`** (change it in `frontend/app.js` line 2)
 3. Go to the **Course Material** tab and upload your syllabus or logistics file
 4. Switch to the **Student Questions** tab to see flagged questions from students
 5. Click **Answer** on any question, type your response, and click **Send Answer**
@@ -163,7 +163,7 @@ Then open **http://localhost:5500** in your browser.
 
 | Setting | Location | Default |
 |---|---|---|
-| Teacher password | `frontend/app.js` line 2 | `"teacher"` |
+| Teacher password | `frontend/app.js` line 2 | `teacher` |
 | Claude model | `backend/server.js` | `claude-haiku-4-5-20251001` |
 | Max file size | `backend/server.js` | 20 MB |
 | Backend port | `.env` | `3001` |
